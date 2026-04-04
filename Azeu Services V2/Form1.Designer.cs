@@ -211,6 +211,7 @@
             azeuSidePanel2.Name = "azeuSidePanel2";
             azeuSidePanel2.PanelBackColor = Color.FromArgb(30, 30, 40);
             azeuSidePanel2.PanelBorderColor = Color.FromArgb(50, 50, 65);
+            azeuSidePanel2.PanelState = AzeuComponents.AzeuPanelState.Collapsed;
             azeuSidePanel2.ResizeGripColor = Color.FromArgb(80, 255, 255, 255);
             azeuSidePanel2.RippleColor = Color.FromArgb(60, 255, 255, 255);
             azeuSidePanel2.ScrollbarColor = Color.FromArgb(80, 255, 255, 255);
@@ -221,7 +222,7 @@
             azeuSidePanel2.SeparatorLabelColor = Color.FromArgb(120, 120, 140);
             azeuSidePanel2.SeparatorLabelFont = null;
             azeuSidePanel2.ShadowColor = Color.FromArgb(60, 0, 0, 0);
-            azeuSidePanel2.Size = new Size(200, 394);
+            azeuSidePanel2.Size = new Size(60, 394);
             azeuSidePanel2.TabIndex = 3;
             azeuSidePanel2.Text = "azeuSidePanel2";
             azeuSidePanel2.ToggleButtonColor = Color.FromArgb(50, 50, 65);

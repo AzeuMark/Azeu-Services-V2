@@ -1,3 +1,5 @@
+using static System.Windows.Forms.DataFormats;
+
 namespace Azeu_Services_V2
 {
     internal static class Program
@@ -10,8 +12,8 @@ namespace Azeu_Services_V2
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            var loginForm = new Form1(); // Login
+            Application.Run(loginForm);
         }
     }
 }
