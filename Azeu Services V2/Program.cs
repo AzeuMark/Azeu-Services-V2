@@ -1,5 +1,3 @@
-using static System.Windows.Forms.DataFormats;
-using System.Security.Principal;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Security.Principal;
@@ -14,30 +12,63 @@ namespace Azeu_Services_V2
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
 
             if (!IsRunningAsAdministrator())
             {
-                MessageBox.Show(
+                if (GlobalData.IsDeployed)
+                {
+                    MessageBox.Show(
                     "This application requires administrator privileges.\n\n" +
-                    "Please right-click and select 'Run as administrator'.",
+                    "The app will now restart as administrator.",
                     "Administrator Required",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-                return; // Close app
+                    MessageBoxIcon.Warning
+                    );
+                }
+
+                RestartAsAdministrator();
+                return;
             }
 
-
-            var loginForm = new AuthenticationForm(); // Login
-            Application.Run(loginForm);
+            Application.Run(new AuthenticationForm());
         }
+
         private static bool IsRunningAsAdministrator()
         {
             using var identity = WindowsIdentity.GetCurrent();
             var principal = new WindowsPrincipal(identity);
             return principal.IsInRole(WindowsBuiltInRole.Administrator);
+        }
+
+        private static void RestartAsAdministrator()
+        {
+            try
+            {
+                var processPath = Environment.ProcessPath;
+                if (string.IsNullOrWhiteSpace(processPath))
+                {
+                    return;
+                }
+
+                var startInfo = new ProcessStartInfo
+                {
+                    FileName = processPath,
+                    UseShellExecute = true,
+                    Verb = "runas"
+                };
+
+                Process.Start(startInfo);
+            }
+            catch (Win32Exception)
+            {
+                MessageBox.Show(
+                    "Administrator privileges are required to continue.",
+                    "Elevation Cancelled",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
 
     }
