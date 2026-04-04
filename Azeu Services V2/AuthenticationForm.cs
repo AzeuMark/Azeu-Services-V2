@@ -12,9 +12,13 @@ namespace Azeu_Services_V2
 {
     public partial class AuthenticationForm : Form
     {
+
+        public static AuthenticationForm Instance { get; private set; }
+
         public AuthenticationForm()
         {
             InitializeComponent();
+            Instance = this;
 
             // Form styling
             this.FormBorderStyle = FormBorderStyle.None;
@@ -43,8 +47,8 @@ namespace Azeu_Services_V2
 
                 if (success)
                 {
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
+                    Form1 form1 = new Form1();
+                    form1.Show();
                 }
                 else
                 {

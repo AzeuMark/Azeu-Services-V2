@@ -114,7 +114,7 @@
             azeuButton1.SelectedPalette = AzeuComponents.AzeuColorPalette.Custom;
             azeuButton1.Size = new Size(40, 40);
             azeuButton1.TabIndex = 0;
-            azeuButton1.Click += closeAppBtn;
+            azeuButton1.MouseDown += closeBtnMouseDown;
             // 
             // panel2
             // 

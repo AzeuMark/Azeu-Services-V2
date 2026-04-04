@@ -1,4 +1,8 @@
 using static System.Windows.Forms.DataFormats;
+using System.Security.Principal;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Security.Principal;
 
 namespace Azeu_Services_V2
 {
@@ -12,8 +16,29 @@ namespace Azeu_Services_V2
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            var loginForm = new Form1(); // Login
+
+            if (!IsRunningAsAdministrator())
+            {
+                MessageBox.Show(
+                    "This application requires administrator privileges.\n\n" +
+                    "Please right-click and select 'Run as administrator'.",
+                    "Administrator Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+                return; // Close app
+            }
+
+
+            var loginForm = new AuthenticationForm(); // Login
             Application.Run(loginForm);
         }
+        private static bool IsRunningAsAdministrator()
+        {
+            using var identity = WindowsIdentity.GetCurrent();
+            var principal = new WindowsPrincipal(identity);
+            return principal.IsInRole(WindowsBuiltInRole.Administrator);
+        }
+
     }
 }

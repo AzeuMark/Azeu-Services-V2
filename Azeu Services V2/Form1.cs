@@ -27,19 +27,17 @@ namespace Azeu_Services_V2
             // Make the title bar (topPanel) draggable
             DraggableForm.MakeDraggable(topPanel);
 
-            //Application.ApplicationExit += (s, e) => MessageBox.Show("App is exiting!");
-            //this.FormClosed += (s, e) => MessageBox.Show("Form1 closed!");
-            //MessageBox.Show(Application.OpenForms.Count.ToString());
-        }
-
-        private void closeAppBtn(object sender, EventArgs e)
-        {
-            GlobalData.checkDeployment(this);
+            AuthenticationForm.Instance?.Hide();
         }
 
         private void minimizeAppBtn(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void closeBtnMouseDown(object sender, MouseEventArgs e)
+        {
+            GlobalData.checkDeployment(this);
         }
     }
 }
