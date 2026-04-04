@@ -27,6 +27,7 @@ namespace Azeu_Services_V2
     {
         // ─── CONFIGURE THESE ────────────────────────────────────────────────────
         private static readonly string CredentialFileName = "important/credentials.json";
+        private static readonly bool allowFetchURL = false;
         private static readonly string FallbackApiUrl = "https://your-api.com/get-credentials"; // TODO: replace
         // ────────────────────────────────────────────────────────────────────────
 
@@ -68,7 +69,7 @@ namespace Azeu_Services_V2
                     if(GlobalData.DefaultPassword == plainPasswordToCheck) { 
                         return true; 
                     } else { 
-                        return false; 
+                        return false;
                     }
                 }
             }
@@ -98,6 +99,13 @@ namespace Azeu_Services_V2
                 {
                     // File is corrupt / tampered — fall through to API
                 }
+            }
+
+
+            if (!allowFetchURL)
+            {
+                //MessageBox.Show($"Password validation failed: API fetch is disabled. Please enter the default password '{GlobalData.DefaultPassword}'.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return GlobalData.DefaultPassword;
             }
 
             // 2. Fallback: fetch from API

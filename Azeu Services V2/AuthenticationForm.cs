@@ -55,10 +55,10 @@ namespace Azeu_Services_V2
                     failedAttempts++;
                     if (failedAttempts >= 5)
                     {
-                        MessageBox.Show("Too many failed attempts. The application will now exit.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show("Too many failed attempts. The application will now exit.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         GlobalData.checkDeployment(this);
                     }
-                    MessageBox.Show("Incorrect password. Please try again.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Incorrect password. Please try again.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)

@@ -1,8 +1,10 @@
-﻿using AzeuComponents;
+﻿using Azeu_Services_V2.UserControlForms;
+using AzeuComponents;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -21,12 +23,8 @@ namespace Azeu_Services_V2
             this.FormBorderStyle = FormBorderStyle.None;
             this.DoubleBuffered = true;
 
-            // Apply rounded corners + visible border (with automatic padding so border stays visible)
             RoundForm.ApplyRoundedness(this);
-
-            // Make the title bar (topPanel) draggable
             DraggableForm.MakeDraggable(topPanel);
-
             AuthenticationForm.Instance?.Hide();
         }
 
@@ -38,6 +36,31 @@ namespace Azeu_Services_V2
         private void closeBtnMouseDown(object sender, MouseEventArgs e)
         {
             GlobalData.checkDeployment(this);
+        }
+
+        private void showForm(UserControl userControl)
+        {
+            mainPanel.Controls.Clear();          // Remove current UserControl
+            mainPanel.Controls.Add(userControl); // Add the new one
+            userControl.Dock = DockStyle.Fill;   // Fill the entire panel
+            userControl.BringToFront();          // Make sure it's visible on top
+            selectedLabel.Text = userControl.GetType().Name; // Update the title label
+        }
+
+        private void sidePanelItemClick(object sender, AzeuMenuItemEventArgs e)
+        {
+            switch (e.Item.Text)
+            {
+                case "Home":
+                    showForm(new Home());
+                    break;
+                case "Auto Shutdown":
+                    showForm(new AutoShutdown());
+                    break;
+                case "Settings":
+                    showForm(new Settings());
+                    break;
+            }
         }
     }
 }

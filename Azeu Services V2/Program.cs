@@ -31,7 +31,22 @@ namespace Azeu_Services_V2
                 return;
             }
 
-            Application.Run(new AuthenticationForm());
+            if (!GlobalData.IsDeployed)
+            {
+                //MessageBox.Show(
+                //    "Running in development mode. Authentication is bypassed.",
+                //    "Development Mode",
+                //    MessageBoxButtons.OK,
+                //    MessageBoxIcon.Information
+                //);
+                Application.Run(new Form1());
+            }
+            else
+            {
+                Application.Run(new AuthenticationForm());
+            }
+
+            
         }
 
         private static bool IsRunningAsAdministrator()
