@@ -3,7 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Azeu_Services_V2
+namespace Azeu_Services_V2.Utils
 {
     /// <summary>
     /// AES-256 encryption/decryption helper.

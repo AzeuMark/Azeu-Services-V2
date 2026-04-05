@@ -16,5 +16,10 @@ namespace Azeu_Services_V2.UserControlForms
         {
             InitializeComponent();
         }
+
+        private void AutoShutdown_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

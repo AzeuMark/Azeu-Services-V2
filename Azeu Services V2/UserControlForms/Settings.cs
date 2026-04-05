@@ -16,5 +16,9 @@ namespace Azeu_Services_V2.UserControlForms
         {
             InitializeComponent();
         }
+
+        private void Settings_Load(object sender, EventArgs e)
+        {
+        }
     }
 }

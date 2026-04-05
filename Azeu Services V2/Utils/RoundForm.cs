@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace Azeu_Services_V2
+namespace Azeu_Services_V2.Utils
 {
     /// <summary>
     /// Static helper class to apply rounded corners + custom border stroke to any WinForms Form.

@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Azeu_Services_V2
+namespace Azeu_Services_V2.Utils
 {
     /// <summary>
     /// Handles storing and retrieving an encrypted password credential.

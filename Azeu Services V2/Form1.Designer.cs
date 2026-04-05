@@ -28,34 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
-            AzeuComponents.AzeuMenuItem azeuMenuItem1 = new AzeuComponents.AzeuMenuItem();
-            AzeuComponents.AzeuMenuItem azeuMenuItem2 = new AzeuComponents.AzeuMenuItem();
-            AzeuComponents.AzeuMenuItem azeuMenuItem3 = new AzeuComponents.AzeuMenuItem();
+            AzeuComponents.AzeuMenuItem azeuMenuItem4 = new AzeuComponents.AzeuMenuItem();
+            AzeuComponents.AzeuMenuItem azeuMenuItem5 = new AzeuComponents.AzeuMenuItem();
+            AzeuComponents.AzeuMenuItem azeuMenuItem6 = new AzeuComponents.AzeuMenuItem();
             topPanel = new Panel();
             panel3 = new Panel();
             azeuButton2 = new AzeuComponents.AzeuButton();
             azeuButton1 = new AzeuComponents.AzeuButton();
             panel2 = new Panel();
-            pictureBox1 = new PictureBox();
+            azeuPictureBox1 = new AzeuComponents.AzeuPictureBox();
             panel4 = new Panel();
+            azeuPanel1 = new AzeuComponents.AzeuPanel();
             label2 = new Label();
             azeuSidePanel2 = new AzeuComponents.AzeuSidePanel();
             backgroundPanel = new Panel();
-            mainPanel = new Panel();
             panel1 = new Panel();
+            azeuPanel2 = new AzeuComponents.AzeuPanel();
             selectedLabel = new Label();
+            mainPanel = new Panel();
             topPanel.SuspendLayout();
             panel3.SuspendLayout();
             panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel4.SuspendLayout();
             backgroundPanel.SuspendLayout();
             panel1.SuspendLayout();
+            azeuPanel2.SuspendLayout();
             SuspendLayout();
             // 
             // topPanel
             // 
-            topPanel.BackColor = Color.FromArgb(239, 67, 67);
+            topPanel.BackColor = Color.FromArgb(229, 75, 59);
             topPanel.Controls.Add(panel3);
             topPanel.Controls.Add(panel2);
             topPanel.Controls.Add(panel4);
@@ -125,25 +127,40 @@
             // 
             // panel2
             // 
-            panel2.Controls.Add(pictureBox1);
+            panel2.Controls.Add(azeuPictureBox1);
             panel2.Dock = DockStyle.Left;
             panel2.Location = new Point(0, 0);
             panel2.Name = "panel2";
-            panel2.Size = new Size(62, 52);
+            panel2.Size = new Size(44, 52);
             panel2.TabIndex = 2;
             // 
-            // pictureBox1
+            // azeuPictureBox1
             // 
-            pictureBox1.Image = Properties.Resources.main_icon;
-            pictureBox1.Location = new Point(13, 9);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(35, 35);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            azeuPictureBox1.AzeuStroke = false;
+            azeuPictureBox1.AzeuStrokeColor = Color.FromArgb(200, 200, 200);
+            azeuPictureBox1.BackColor = Color.Transparent;
+            azeuPictureBox1.BaseColor = Color.Transparent;
+            azeuPictureBox1.EnableColorFill = true;
+            azeuPictureBox1.GlowColor = Color.FromArgb(100, 0, 120, 215);
+            azeuPictureBox1.GradientColor1 = Color.White;
+            azeuPictureBox1.GradientColor2 = Color.LightGray;
+            azeuPictureBox1.HoverBorderColor = Color.FromArgb(0, 120, 215);
+            azeuPictureBox1.HoverColorShiftTarget = Color.FromArgb(50, 0, 120, 215);
+            azeuPictureBox1.Image = Properties.Resources.main_icon1;
+            azeuPictureBox1.ImageColorFill = Color.White;
+            azeuPictureBox1.ImageSizeMode = AzeuComponents.AzeuPictureBox.AzeuSizeMode.Normal;
+            azeuPictureBox1.Location = new Point(14, 14);
+            azeuPictureBox1.MinimumSize = new Size(16, 16);
+            azeuPictureBox1.Name = "azeuPictureBox1";
+            azeuPictureBox1.ShadowColor = Color.FromArgb(80, 0, 0, 0);
+            azeuPictureBox1.ShadowOffset = new Point(4, 4);
+            azeuPictureBox1.Size = new Size(25, 25);
+            azeuPictureBox1.TabIndex = 0;
+            azeuPictureBox1.Text = "azeuPictureBox1";
             // 
             // panel4
             // 
+            panel4.Controls.Add(azeuPanel1);
             panel4.Controls.Add(label2);
             panel4.Dock = DockStyle.Fill;
             panel4.Location = new Point(0, 0);
@@ -151,13 +168,25 @@
             panel4.Size = new Size(748, 52);
             panel4.TabIndex = 3;
             // 
+            // azeuPanel1
+            // 
+            azeuPanel1.BackgroundColor = Color.FromArgb(30, 30, 40);
+            azeuPanel1.BorderColor = Color.FromArgb(80, 80, 100);
+            azeuPanel1.GradientColor.Color1 = Color.FromArgb(30, 30, 50);
+            azeuPanel1.GradientColor.Color2 = Color.FromArgb(20, 20, 35);
+            azeuPanel1.Location = new Point(166, 52);
+            azeuPanel1.Name = "azeuPanel1";
+            azeuPanel1.ShadowColor = Color.FromArgb(80, 0, 0, 0);
+            azeuPanel1.Size = new Size(300, 200);
+            azeuPanel1.TabIndex = 0;
+            // 
             // label2
             // 
-            label2.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.Snow;
-            label2.Location = new Point(66, 7);
+            label2.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Gainsboro;
+            label2.Location = new Point(45, 7);
             label2.Name = "label2";
-            label2.Size = new Size(538, 37);
+            label2.Size = new Size(559, 37);
             label2.TabIndex = 1;
             label2.Text = "Azeu Services";
             label2.TextAlign = ContentAlignment.MiddleLeft;
@@ -165,7 +194,7 @@
             // azeuSidePanel2
             // 
             azeuSidePanel2.BackColor = Color.FromArgb(31, 41, 51);
-            azeuSidePanel2.BadgeBackColor = Color.FromArgb(239, 67, 67);
+            azeuSidePanel2.BadgeBackColor = Color.FromArgb(227, 74, 58);
             azeuSidePanel2.BadgeFont = null;
             azeuSidePanel2.BadgeTextColor = Color.White;
             azeuSidePanel2.CategoryFont = null;
@@ -179,56 +208,58 @@
             azeuSidePanel2.FooterBorderColor = Color.FromArgb(50, 50, 65);
             azeuSidePanel2.GradientEndColor = Color.FromArgb(20, 20, 35);
             azeuSidePanel2.GradientStartColor = Color.FromArgb(30, 30, 50);
-            azeuSidePanel2.HeaderBackColor = Color.FromArgb(39, 51, 63);
-            azeuSidePanel2.HeaderBorderColor = Color.FromArgb(78, 102, 126);
-            azeuSidePanel2.HeaderFont = new Font("Arial", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            azeuSidePanel2.HeaderBackColor = Color.FromArgb(19, 24, 34);
+            azeuSidePanel2.HeaderBorderColor = Color.FromArgb(224, 224, 224);
+            azeuSidePanel2.HeaderFont = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            azeuSidePanel2.HeaderHeight = 55;
             azeuSidePanel2.HeaderText = "   MENU";
-            azeuSidePanel2.HeaderTextColor = Color.White;
+            azeuSidePanel2.HeaderTextColor = Color.FromArgb(115, 118, 124);
+            azeuSidePanel2.HoverTransitionSpeed = 15;
             azeuSidePanel2.IconTextSpacing = 20;
             azeuSidePanel2.ItemBackColor = Color.Transparent;
             azeuSidePanel2.ItemCornerRadius = 7;
             azeuSidePanel2.ItemFont = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             azeuSidePanel2.ItemHoverColor = Color.FromArgb(45, 45, 60);
-            azeuSidePanel2.ItemIconColor = Color.FromArgb(239, 67, 67);
+            azeuSidePanel2.ItemIconColor = Color.FromArgb(115, 118, 124);
             azeuSidePanel2.ItemIconHoverColor = Color.White;
             azeuSidePanel2.ItemIconSelectedColor = Color.White;
             azeuSidePanel2.ItemPadding = new Padding(10, 8, 10, 8);
             azeuSidePanel2.ItemPressedColor = Color.FromArgb(55, 55, 75);
-            azeuMenuItem1.BackColorOverride = Color.Empty;
-            azeuMenuItem1.Icon = Properties.Resources.home;
-            azeuMenuItem1.IconColorOverride = Color.Empty;
-            azeuMenuItem1.IsSelected = true;
-            azeuMenuItem1.Tag = "";
-            azeuMenuItem1.Text = "Home";
-            azeuMenuItem1.TextColorOverride = Color.Empty;
-            azeuMenuItem1.UserData = null;
-            azeuMenuItem2.BackColorOverride = Color.Empty;
-            azeuMenuItem2.Icon = Properties.Resources.power_off;
-            azeuMenuItem2.IconColorOverride = Color.Empty;
-            azeuMenuItem2.Tag = "";
-            azeuMenuItem2.Text = "Auto Shutdown";
-            azeuMenuItem2.TextColorOverride = Color.Empty;
-            azeuMenuItem2.UserData = null;
-            azeuMenuItem3.BackColorOverride = Color.Empty;
-            azeuMenuItem3.Icon = Properties.Resources.settings;
-            azeuMenuItem3.IconColorOverride = Color.Empty;
-            azeuMenuItem3.Tag = "";
-            azeuMenuItem3.Text = "Settings";
-            azeuMenuItem3.TextColorOverride = Color.Empty;
-            azeuMenuItem3.UserData = null;
-            azeuSidePanel2.Items.Add(azeuMenuItem1);
-            azeuSidePanel2.Items.Add(azeuMenuItem2);
-            azeuSidePanel2.Items.Add(azeuMenuItem3);
-            azeuSidePanel2.ItemSelectedColor = Color.FromArgb(239, 67, 67);
+            azeuMenuItem4.BackColorOverride = Color.Empty;
+            azeuMenuItem4.Icon = Properties.Resources.home;
+            azeuMenuItem4.IconColorOverride = Color.Empty;
+            azeuMenuItem4.IsSelected = true;
+            azeuMenuItem4.Tag = "";
+            azeuMenuItem4.Text = "Home";
+            azeuMenuItem4.TextColorOverride = Color.Empty;
+            azeuMenuItem4.UserData = null;
+            azeuMenuItem5.BackColorOverride = Color.Empty;
+            azeuMenuItem5.Icon = Properties.Resources.power_off;
+            azeuMenuItem5.IconColorOverride = Color.Empty;
+            azeuMenuItem5.Tag = "";
+            azeuMenuItem5.Text = "Auto Shutdown";
+            azeuMenuItem5.TextColorOverride = Color.Empty;
+            azeuMenuItem5.UserData = null;
+            azeuMenuItem6.BackColorOverride = Color.Empty;
+            azeuMenuItem6.Icon = Properties.Resources.settings;
+            azeuMenuItem6.IconColorOverride = Color.Empty;
+            azeuMenuItem6.Tag = "";
+            azeuMenuItem6.Text = "Settings";
+            azeuMenuItem6.TextColorOverride = Color.Empty;
+            azeuMenuItem6.UserData = null;
+            azeuSidePanel2.Items.Add(azeuMenuItem4);
+            azeuSidePanel2.Items.Add(azeuMenuItem5);
+            azeuSidePanel2.Items.Add(azeuMenuItem6);
+            azeuSidePanel2.ItemSelectedColor = Color.FromArgb(229, 75, 59);
             azeuSidePanel2.ItemSpacing = 3;
-            azeuSidePanel2.ItemTextColor = Color.FromArgb(200, 200, 210);
+            azeuSidePanel2.ItemTextColor = Color.FromArgb(115, 118, 124);
             azeuSidePanel2.ItemTextDisabledColor = Color.FromArgb(100, 100, 110);
             azeuSidePanel2.ItemTextHoverColor = Color.White;
             azeuSidePanel2.ItemTextSelectedColor = Color.White;
             azeuSidePanel2.Location = new Point(0, 52);
             azeuSidePanel2.MinimumSize = new Size(60, 200);
             azeuSidePanel2.Name = "azeuSidePanel2";
-            azeuSidePanel2.PanelBackColor = Color.FromArgb(30, 30, 40);
+            azeuSidePanel2.PanelBackColor = Color.FromArgb(19, 23, 33);
             azeuSidePanel2.PanelBorderColor = Color.FromArgb(128, 128, 157);
             azeuSidePanel2.PanelBorderThickness = 1;
             azeuSidePanel2.PanelState = AzeuComponents.AzeuPanelState.Collapsed;
@@ -238,7 +269,7 @@
             azeuSidePanel2.ScrollbarColor = Color.FromArgb(80, 255, 255, 255);
             azeuSidePanel2.ScrollbarHoverColor = Color.FromArgb(150, 255, 255, 255);
             azeuSidePanel2.SelectedIndex = 0;
-            azeuSidePanel2.SelectedItem = azeuMenuItem1;
+            azeuSidePanel2.SelectedItem = azeuMenuItem4;
             azeuSidePanel2.SelectionIndicatorColor = Color.FromArgb(237, 49, 49);
             azeuSidePanel2.SeparatorColor = Color.FromArgb(55, 55, 70);
             azeuSidePanel2.SeparatorLabelColor = Color.FromArgb(120, 120, 140);
@@ -248,54 +279,65 @@
             azeuSidePanel2.TabIndex = 3;
             azeuSidePanel2.Text = "azeuSidePanel2";
             azeuSidePanel2.ToggleButtonColor = Color.FromArgb(50, 50, 65);
-            azeuSidePanel2.ToggleButtonHoverColor = Color.FromArgb(239, 67, 67);
-            azeuSidePanel2.ToggleButtonIconColor = Color.MistyRose;
+            azeuSidePanel2.ToggleButtonHoverColor = Color.FromArgb(227, 74, 58);
+            azeuSidePanel2.ToggleButtonIconColor = Color.FromArgb(128, 128, 157);
             azeuSidePanel2.ItemClick += sidePanelItemClick;
             // 
             // backgroundPanel
             // 
             backgroundPanel.BackColor = Color.FromArgb(31, 41, 51);
-            backgroundPanel.Controls.Add(mainPanel);
+            backgroundPanel.Controls.Add(panel1);
             backgroundPanel.Dock = DockStyle.Fill;
             backgroundPanel.Location = new Point(0, 52);
             backgroundPanel.Name = "backgroundPanel";
             backgroundPanel.Size = new Size(748, 394);
             backgroundPanel.TabIndex = 4;
             // 
+            // panel1
+            // 
+            panel1.BackColor = Color.ForestGreen;
+            panel1.Controls.Add(azeuPanel2);
+            panel1.Controls.Add(mainPanel);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(748, 394);
+            panel1.TabIndex = 1;
+            // 
+            // azeuPanel2
+            // 
+            azeuPanel2.BackgroundColor = Color.FromArgb(20, 22, 28);
+            azeuPanel2.BorderColor = Color.FromArgb(64, 64, 64);
+            azeuPanel2.BorderStroke.StrokeBottom = true;
+            azeuPanel2.Controls.Add(selectedLabel);
+            azeuPanel2.GradientColor.Color1 = Color.FromArgb(30, 30, 50);
+            azeuPanel2.GradientColor.Color2 = Color.FromArgb(20, 20, 35);
+            azeuPanel2.Location = new Point(60, 0);
+            azeuPanel2.Margin = new Padding(0);
+            azeuPanel2.Name = "azeuPanel2";
+            azeuPanel2.ShadowColor = Color.FromArgb(80, 0, 0, 0);
+            azeuPanel2.Size = new Size(688, 48);
+            azeuPanel2.TabIndex = 1;
+            // 
+            // selectedLabel
+            // 
+            selectedLabel.AutoSize = true;
+            selectedLabel.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            selectedLabel.ForeColor = Color.LightGray;
+            selectedLabel.Location = new Point(17, 12);
+            selectedLabel.Name = "selectedLabel";
+            selectedLabel.Size = new Size(62, 25);
+            selectedLabel.TabIndex = 0;
+            selectedLabel.Text = "Home";
+            // 
             // mainPanel
             // 
-            mainPanel.BackColor = Color.FromArgb(23, 31, 38);
+            mainPanel.BackColor = Color.Gray;
             mainPanel.Location = new Point(60, 48);
             mainPanel.Margin = new Padding(0);
             mainPanel.Name = "mainPanel";
             mainPanel.Size = new Size(688, 346);
             mainPanel.TabIndex = 0;
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.FromArgb(31, 41, 51);
-            panel1.Controls.Add(selectedLabel);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(60, 52);
-            panel1.MaximumSize = new Size(0, 60);
-            panel1.MinimumSize = new Size(0, 9);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(688, 45);
-            panel1.TabIndex = 0;
-            // 
-            // selectedLabel
-            // 
-            selectedLabel.BackColor = Color.Transparent;
-            selectedLabel.Dock = DockStyle.Fill;
-            selectedLabel.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            selectedLabel.ForeColor = Color.SeaShell;
-            selectedLabel.Location = new Point(0, 0);
-            selectedLabel.Name = "selectedLabel";
-            selectedLabel.Padding = new Padding(10, 0, 0, 0);
-            selectedLabel.Size = new Size(688, 45);
-            selectedLabel.TabIndex = 4;
-            selectedLabel.Text = "Home";
-            selectedLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
@@ -303,7 +345,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(31, 41, 80);
             ClientSize = new Size(748, 446);
-            Controls.Add(panel1);
             Controls.Add(azeuSidePanel2);
             Controls.Add(backgroundPanel);
             Controls.Add(topPanel);
@@ -313,10 +354,11 @@
             topPanel.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel4.ResumeLayout(false);
             backgroundPanel.ResumeLayout(false);
             panel1.ResumeLayout(false);
+            azeuPanel2.ResumeLayout(false);
+            azeuPanel2.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -326,13 +368,15 @@
         private Panel panel2;
         private Label label2;
         private Panel panel3;
-        private PictureBox pictureBox1;
         private Panel panel4;
         private AzeuComponents.AzeuButton azeuButton1;
         private AzeuComponents.AzeuButton azeuButton2;
         private AzeuComponents.AzeuSidePanel azeuSidePanel2;
+        private AzeuComponents.AzeuPictureBox azeuPictureBox1;
+        private AzeuComponents.AzeuPanel azeuPanel1;
         private Panel backgroundPanel;
         private Panel panel1;
+        private AzeuComponents.AzeuPanel azeuPanel2;
         private Label selectedLabel;
         private Panel mainPanel;
     }

@@ -1,90 +1,61 @@
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Security.Principal;
+using System;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace Azeu_Services_V2
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
+            const string mutexName = "Azeu_Services_V2_SingleInstance";
+
+            using Mutex mutex = new Mutex(true, mutexName, out bool isNewInstance);
+
+            if (!isNewInstance)
+            {
+                DialogResult result = MessageBox.Show(
+                    "The application is already running. Do you want to show it?",
+                    "Application Running",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+
+                if (result == DialogResult.Yes)
+                {
+                    // Find and bring the hidden window to front
+                    var hwnd = NativeMethods.FindWindow(null, "AuthenticationForm"); // Change to your Form's Text/Title
+                    if (hwnd != IntPtr.Zero)
+                    {
+                        NativeMethods.ShowWindow(hwnd, 9); // SW_RESTORE = 9
+                        NativeMethods.SetForegroundWindow(hwnd);
+                    }
+                }
+
+                return; // Exit the second instance
+            }
+
             ApplicationConfiguration.Initialize();
 
-            if (!IsRunningAsAdministrator())
-            {
-                if (GlobalData.IsDeployed)
-                {
-                    MessageBox.Show(
-                    "This application requires administrator privileges.\n\n" +
-                    "The app will now restart as administrator.",
-                    "Administrator Required",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                    );
-                }
-
-                RestartAsAdministrator();
-                return;
-            }
-
-            if (!GlobalData.IsDeployed)
-            {
-                //MessageBox.Show(
-                //    "Running in development mode. Authentication is bypassed.",
-                //    "Development Mode",
-                //    MessageBoxButtons.OK,
-                //    MessageBoxIcon.Information
-                //);
-                Application.Run(new Form1());
-            }
-            else
+            if (GlobalData.IsDeployed)
             {
                 Application.Run(new AuthenticationForm());
-            }
-
-            
-        }
-
-        private static bool IsRunningAsAdministrator()
-        {
-            using var identity = WindowsIdentity.GetCurrent();
-            var principal = new WindowsPrincipal(identity);
-            return principal.IsInRole(WindowsBuiltInRole.Administrator);
-        }
-
-        private static void RestartAsAdministrator()
-        {
-            try
-            {
-                var processPath = Environment.ProcessPath;
-                if (string.IsNullOrWhiteSpace(processPath))
-                {
-                    return;
-                }
-
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = processPath,
-                    UseShellExecute = true,
-                    Verb = "runas"
-                };
-
-                Process.Start(startInfo);
-            }
-            catch (Win32Exception)
-            {
-                MessageBox.Show(
-                    "Administrator privileges are required to continue.",
-                    "Elevation Cancelled",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+            } else {
+                Application.Run(new Form1());
             }
         }
+    }
 
+    internal static class NativeMethods
+    {
+        [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)]
+        internal static extern IntPtr FindWindow(string? lpClassName, string lpWindowName);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        internal static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        internal static extern bool SetForegroundWindow(IntPtr hWnd);
     }
 }

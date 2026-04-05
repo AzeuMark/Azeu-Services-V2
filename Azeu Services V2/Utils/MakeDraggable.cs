@@ -3,7 +3,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace Azeu_Services_V2
+namespace Azeu_Services_V2.Utils
 {
     /// <summary>
     /// Static helper class that makes any Control (usually a top title bar panel) draggable,
