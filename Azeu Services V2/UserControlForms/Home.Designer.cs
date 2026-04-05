@@ -52,6 +52,7 @@
             // 
             // azeuPanel1
             // 
+            azeuPanel1.AutoScroll = true;
             azeuPanel1.BackgroundColor = Color.FromArgb(30, 30, 40);
             azeuPanel1.BorderColor = Color.LawnGreen;
             azeuPanel1.BorderRounded = true;
@@ -77,7 +78,7 @@
             Controls.Add(comboBox1);
             Controls.Add(button1);
             Name = "Home";
-            Size = new Size(688, 334);
+            Size = new Size(720, 434);
             ResumeLayout(false);
         }
 
